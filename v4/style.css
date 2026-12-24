@@ -1,0 +1,211 @@
+/* あさまる v4 — 入口の3案（A・B・C）を見比べる版。ブレークポイントは 760px の1本だけ（site/DESIGN.md §4） */
+:root {
+  --paper: #fff;
+  --ink: #1f1d1a;
+  --ink-soft: #5b554d;
+  --line: #dcd8d0;
+  --wash: #f4f3f0;
+  --red: #a8232b;      /* 大漁旗の赤。電話だけに使う */
+  --mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --gothic: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --gutter: 20px;
+  --space: 72px;
+  --radius: 4px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding-bottom: calc(60px + env(safe-area-inset-bottom)); background: var(--paper); color: var(--ink); font: 1rem/1.8 var(--gothic); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+li, dd, p { text-wrap: pretty; word-break: auto-phrase; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .25em; }
+a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+h2 { font: 700 1.75rem/1.5 var(--mincho); letter-spacing: .06em; }
+section[id] { scroll-margin-top: 24px; }
+.wrap { width: min(100% - var(--gutter) * 2, 1120px); margin-inline: auto; }
+.note { font-size: .875rem; color: var(--ink-soft); }
+.skip { position: absolute; left: -999px; z-index: 9; background: var(--paper); padding: 12px 20px; }
+.skip:focus { left: 8px; top: 8px; }
+
+.button { display: inline-grid; place-items: center; min-height: 52px; padding: 0 28px; background: var(--ink); color: #fff; border-radius: var(--radius); font-weight: 600; text-decoration: none; }
+
+/* 見出しは縦書きでそろえる */
+.menu h2, .shop h2, .recruit h2 { writing-mode: vertical-rl; letter-spacing: .14em; line-height: 1.2; }
+
+/* セクションの境目に掛かるのれん。上の面の色の布が、次の面へ垂れる */
+.hem { display: block; width: 100%; height: clamp(96px, 13vw, 190px); fill: var(--paper); }
+.hem-ink { fill: var(--ink); }
+
+/* 入口。高さは画面の7割ほど。下の中身が、止まった入口の上に重なって上がってくる */
+.first { position: sticky; top: 0; z-index: 0; background: var(--paper); }
+main, footer { position: relative; z-index: 1; background: var(--paper); }
+.entrance { --noren: 178px; position: relative; height: clamp(400px, calc(100svh - 230px), 600px); overflow: hidden; background: var(--paper); }
+.scene, .veil { position: absolute; inset: 0; }
+.scene { display: none; }
+.scene img { width: 100%; height: 100%; object-fit: cover; }
+.veil { background: var(--paper); opacity: 0; pointer-events: none; }
+.door { width: 100%; height: 100%; }
+.noren { position: absolute; inset: 0 0 auto; height: var(--noren); filter: drop-shadow(0 5px 6px rgb(0 0 0 / .2)); }
+.cloth { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; }
+.cloth-5, .pole { display: none; }
+.entrance h1 { --logo: 144px; position: absolute; z-index: 1; left: var(--logo-x); top: calc((var(--noren) - var(--logo) * 1.07) / 2 - 2px); width: var(--logo); translate: -50% 0; }
+
+/* A: 3枚。ロゴは左、1本目の切れ目にまたがる。右に目次。背景は料理の写真1枚 */
+[data-p="a"] { --logo-x: 33.2%; }
+[data-p="a"] .scene-a { display: block; }
+.scene-a img { object-position: 50% 75%; }
+
+/* B: 5枚。お店の入口を絵で再現。竹の竿・ロゴは左・右の壁に目次 */
+[data-p="b"] { --logo-x: 21%; }
+[data-p="b"] .scene-b { display: block; }
+[data-p="b"] .cloth-3 { display: none; }
+[data-p="b"] .cloth-5, [data-p="b"] .pole { display: block; }
+[data-p="b"] .noren { top: 22px; right: 0; --noren: 168px; }
+[data-p="b"] .entrance h1 { --logo: 122px; top: 50px; }
+.pole { position: absolute; z-index: 0; inset: 5px -100vw auto -20px; height: 9px; border-radius: 5px; background: linear-gradient(#e0b983, #c4935a 50%, #8d6335); }
+[data-p="b"] .cloth-5 { fill: #fbf9f4; }
+
+/* C: 3枚。ロゴは真ん中。のれん1枚ずつの下に、写真が1枚ずつ */
+[data-p="c"] { --logo-x: 50%; }
+[data-p="c"] .scene-c { display: grid; grid-template-columns: 33.2fr 33.8fr 33fr; }
+.scene-c img { min-width: 0; }
+.scene-c img:nth-child(1) { object-position: 45% 40%; }
+.scene-c img:nth-child(3) { object-position: 38% 50%; }
+
+/* 開いたとき: 白い面にロゴがふわっと出て、少し上がりながら、のれんと入口が現れる */
+@media (prefers-reduced-motion: no-preference) {
+  .play .entrance h1 { animation: logo-in .9s ease-out both, logo-up 1.1s 1.1s cubic-bezier(.5, 0, .15, 1) both; }
+  .play .veil { animation: veil 1.1s 1.2s ease-in-out both; }
+  .play .noren { animation: settle 1.5s 1.2s cubic-bezier(.3, .6, .3, 1) both; transform-origin: 50% 0; }
+  .play .contents { animation: appear .6s 2.1s ease-out both; }
+  @keyframes logo-in { from { opacity: 0; } }
+  @keyframes logo-up { from { transform: translate(var(--from-x, 0px), var(--from-y, 120px)) scale(1.12); } }
+  @keyframes veil { from { opacity: 1; } }
+  @keyframes settle { 0% { opacity: 0; transform: scaleY(1.05); } 55% { transform: scaleY(1) skewX(-.35deg); } 100% { transform: none; } }
+  @keyframes appear { from { opacity: 0; } }
+}
+/* B だけ、真ん中に出てから左へ寄る */
+[data-p="b"] { --from-x: 29vw; }
+@media (max-height: 560px) { .first { position: static; } }
+
+/* 目次: お品書きのように縦書き */
+.contents { position: absolute; z-index: 1; top: 16px; right: 12px; display: flex; flex-direction: row-reverse; }
+.contents a { min-width: 32px; padding: 4px 3px 12px; border-left: 1px solid var(--line); writing-mode: vertical-rl; font: 600 .875rem/24px var(--mincho); letter-spacing: .14em; text-decoration: none; }
+.contents a:first-child { border-right: 1px solid var(--line); }
+.contents .contents-reserve { color: var(--red); }
+[data-p="b"] .contents { top: 48px; }
+[data-p="c"] .contents { display: none; }
+/* スマホ: 切れ目に重ならない範囲だけ載せる（残りは下の固定バー） */
+@media (max-width: 759px) {
+  .contents .contents-reserve, [data-p="b"] .contents { display: none; }
+  [data-p="c"] .entrance h1 { --logo: min(31vw, 144px); }
+}
+
+.glance { padding: 18px var(--gutter); }
+.glance dl { display: grid; gap: 2px; }
+.glance dl div { display: grid; grid-template-columns: 4.5em 1fr; align-items: baseline; }
+.glance dt { font-weight: 600; }
+.glance dd { font: 700 1.25rem/1.6 var(--mincho); }
+.glance small { display: inline-block; white-space: nowrap; margin-left: 12px; font: 400 .875rem var(--gothic); color: var(--ink-soft); }
+
+.about { padding-block: var(--space) calc(var(--space) * .5); display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: center; }
+.about img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.about-copy { display: flex; flex-direction: row-reverse; justify-content: center; gap: 16px; }
+.about-copy h2, .about-copy p { writing-mode: vertical-rl; }
+.about-copy h2 { font-size: clamp(1.375rem, 6vw, 1.625rem); line-height: 1.75; letter-spacing: .1em; }
+.about-copy p { align-self: end; font: 500 .9375rem var(--mincho); letter-spacing: .1em; }
+
+.menu { padding-bottom: calc(var(--space) * .6); background: var(--ink); color: #fff; }
+.menu .hem { margin-bottom: calc(var(--space) * .7); }
+.menu .note { color: #cfcac2; }
+.menu .wrap { position: relative; }
+.menu h2 { position: absolute; right: 0; top: 0; }
+.menu ul { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+.menu li:nth-child(2) { grid-column: 1 / -1; order: -1; margin-right: 60px; }
+.menu li img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.menu h3 { margin-top: 10px; font: 700 1.125rem/1.6 var(--mincho); }
+.menu .note { margin-top: 24px; }
+
+.shop { padding-block: calc(var(--space) * .7) var(--space); display: grid; grid-template-columns: 1fr auto; gap: 40px 28px; }
+.shop h2 { grid-column: 2; grid-row: 1; }
+.shop > img { grid-column: 1; grid-row: 1; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.shop > div { grid-column: 1 / -1; }
+.shop h3 { font: 700 1.25rem/1.6 var(--mincho); letter-spacing: .06em; }
+.shop dl { margin-block: 12px 24px; display: grid; gap: 10px; }
+.shop dl div { display: grid; grid-template-columns: 4.5em 1fr; }
+.shop dt { font-weight: 600; }
+.address { margin-top: 8px; }
+.phone { display: inline-block; margin-block: 4px 12px; color: var(--red); font: 700 clamp(2.125rem, 10.5vw, 2.75rem)/1.3 var(--mincho); letter-spacing: .02em; text-decoration-thickness: 2px; }
+.terms { font-size: .9375rem; }
+.terms li { position: relative; padding-left: 1.1em; }
+.terms li + li { margin-top: 4px; }
+.terms li::before { content: "・"; position: absolute; left: -.1em; }
+
+.recruit { background: var(--paper); }
+.recruit > img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.recruit-copy { position: relative; min-height: 260px; padding: 40px var(--gutter) var(--space); }
+.recruit h2 { position: absolute; right: var(--gutter); top: 40px; }
+.jobs { margin-block: 16px 24px; font: 700 1.25rem/1.9 var(--mincho); }
+.jobs small { margin-left: 10px; font: 400 .875rem var(--gothic); color: var(--ink-soft); }
+.recruit .note { margin-top: 40px; }
+.recruit .note a { white-space: nowrap; }
+
+footer .wrap { padding-block: 32px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); }
+.footer-name { font: 700 1rem var(--mincho); }
+footer a { display: grid; align-items: center; min-height: 44px; }
+
+.bar { position: fixed; z-index: 5; inset: auto 0 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr; background: var(--paper); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.bar a { display: grid; place-items: center; min-height: 60px; font-weight: 600; text-decoration: none; }
+.bar .bar-phone { background: var(--red); color: #fff; }
+
+@media (min-width: 760px) {
+  :root { --gutter: 40px; --space: 120px; }
+  h2 { font-size: 2.25rem; }
+  .entrance { --noren: clamp(190px, 17vw, 250px); height: clamp(440px, 74svh, 680px); }
+  .entrance h1 { --logo: calc(var(--noren) * .77); }
+  .play { --from-y: 150px; }
+  [data-p="a"] { --logo-x: 33.2%; }
+  /* B はのれんを左 7割にして、右に壁を残す（実物と同じ） */
+  [data-p="b"] { --logo-x: 14.2%; --from-x: 35.8vw; }
+  [data-p="b"] .noren { top: 74px; right: 29%; --noren: clamp(180px, 17vw, 244px); }
+  [data-p="b"] .entrance h1 { --logo: clamp(128px, 12vw, 172px); top: calc(74px + 2.9vw); }
+  [data-p="b"] .contents { top: 112px; right: 9%; padding: 14px 10px 6px; background: #fbf9f4; box-shadow: 0 2px 6px rgb(0 0 0 / .18); }
+  [data-p="c"] .contents { display: flex; }
+  .glance { padding-block: 22px; display: flex; justify-content: center; }
+  .glance dl { grid-auto-flow: column; gap: clamp(24px, 6vw, 96px); }
+  .glance dl div { grid-template-columns: max-content 1fr; column-gap: 14px; }
+  .contents { top: 22px; right: 32px; }
+  .contents a { min-width: 36px; padding: 4px 6px 14px; font-size: .9375rem; letter-spacing: .16em; }
+  .about { grid-template-columns: 1.5fr 1fr; gap: 80px; }
+  .about img { aspect-ratio: 1; object-position: 50% 45%; }
+  .about-copy { gap: 40px; }
+  .about-copy h2 { font-size: clamp(2.125rem, 3.4vw, 2.75rem); }
+  .about-copy p { font-size: 1.125rem; }
+  .menu .wrap { padding-right: 120px; }
+  .menu ul { grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+  .menu li:nth-child(2) { grid-column: auto; order: 0; margin-right: 0; }
+  .menu h3 { font-size: 1.25rem; }
+  .shop { grid-template-columns: 1fr 1fr auto; gap: 56px 80px; }
+  .shop h2 { grid-column: 3; grid-row: 1 / span 2; }
+  .shop > img { grid-column: 1 / 3; aspect-ratio: 16 / 9; object-position: 50% 45%; }
+  .shop > div { grid-column: auto; grid-row: 2; }
+  .shop h3 { font-size: 1.5rem; }
+  .phone { font-size: clamp(2.5rem, 4.4vw, 3.5rem); }
+  .recruit { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .recruit > img { height: 100%; aspect-ratio: auto; }
+  .recruit-copy { padding: 96px 160px 96px 80px; }
+  .recruit h2 { top: 96px; right: 60px; }
+  body { padding-bottom: 0; }
+  .bar { display: none; } /* PC は最初の画面の帯にリンクがある */
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (hover: hover) { .button:hover { background: #45403a; } .contents a:hover { background: var(--wash); } }
+
+/* 見比べ用の切り替え（決まったら消す） */
+.try { position: fixed; z-index: 9; right: 12px; bottom: calc(62px + env(safe-area-inset-bottom)); display: flex; gap: 2px; padding: 4px; background: rgb(31 29 26 / .88); border-radius: 8px; }
+.try button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 5px; background: none; color: #fff; font: 600 .875rem var(--gothic); cursor: pointer; }
+.try [aria-pressed="true"] { background: #fff; color: var(--ink); }
+@media (min-width: 760px) { .try { bottom: 16px; } }
