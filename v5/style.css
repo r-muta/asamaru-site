@@ -44,10 +44,10 @@ main { overflow-x: clip; }
 .enter img { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; }
 .enter-noren { position: absolute; inset: -1px 0 auto; width: 100%; height: clamp(130px, 17vw, 240px); fill: var(--paper); }
 
-/* 入口。高さは画面の7割ほど。下の中身が、止まった入口の上に重なって上がってくる */
+/* 入口。PC は画面の9割弱（次の中身が下に少しのぞく）。下の中身が、止まった入口の上に重なって上がってくる */
 .first { position: sticky; top: 0; z-index: 0; background: var(--paper); }
 main, footer { position: relative; z-index: 1; background: var(--paper); }
-.entrance { --noren: 178px; position: relative; height: clamp(400px, calc(100svh - 230px), 600px); overflow: hidden; background: var(--paper); }
+.entrance { --noren: 178px; position: relative; height: clamp(420px, calc(100svh - 112px), 740px); overflow: hidden; background: var(--paper); }
 .scene { position: absolute; inset: 0; }
 .scene img { display: none; width: 100%; height: 100%; object-fit: cover; }
 [data-photo="front"] [data-for="front"], [data-photo="sashimi"] [data-for="sashimi"], [data-photo="neta"] [data-for="neta"] { display: block; }
@@ -61,20 +61,29 @@ main, footer { position: relative; z-index: 1; background: var(--paper); }
 .noren-canvas { position: absolute; inset: 0 0 auto; width: 100%; pointer-events: none; }
 .is-live .noren, .is-live h1 img, .is-live .enter-noren { opacity: 0; }
 
-.veil { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; background: var(--paper); opacity: 0; visibility: hidden; pointer-events: none; }
-.veil img { width: clamp(132px, 14vw, 190px); }
+.veil { position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; visibility: hidden; pointer-events: none; }
+.veil::before { content: ""; position: absolute; inset: 0; background: var(--paper); }
+.veil img { position: relative; width: clamp(132px, 14vw, 190px); transform-origin: 0 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .play .contents { animation: appear .8s var(--menu-at) ease-out both; }
-  /* 動き1: ロゴが出る → 白い面とロゴがセットで消える → 揺れているのれん → 目次 */
-  [data-open="1"] { --menu-at: 3.3s; }
-  [data-open="1"].play .veil { animation: veil .9s 1.5s ease-in-out both; }
+  /* 動き1: ロゴが出る → 左上へシュッと収まりながら白い面が消える → 目次 */
+  [data-open="1"] { --menu-at: 2.4s; }
+  [data-open="1"].play .veil { animation: hold 2.2s; }
+  [data-open="1"].play .veil::before { animation: clear .8s 1.4s ease-in-out both; }
   [data-open="1"].play .veil img { animation: appear .8s .1s ease-out both; }
-  /* 動き2: 中ほどのれんが揺れながら上がる → 目次 */
-  [data-open="2"] { --menu-at: 3s; }
-  [data-open="2"].play .veil { animation: veil .7s ease-out both; }
-  [data-open="2"] .veil img { display: none; }
-  @keyframes veil { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+  /* 動き2: 中ほどのれんが上がる → 目次 */
+  [data-open="2"] { --menu-at: 2.8s; }
+  [data-open="2"].play .veil { animation: hold .7s; }
+  [data-open="2"].play .veil::before { animation: clear .7s ease-out both; }
+  [data-open="2"] .veil img, [data-open="3"] .veil img { display: none; }
+  /* 動き3: 白い画面（＝大きなのれん）が上がる → 目次。下の中身は、上がりはじめてから出す */
+  [data-open="3"] { --menu-at: 3s; }
+  [data-open="3"].play .veil { animation: hold .9s; }
+  [data-open="3"].play .veil::before { animation: clear .8s .1s ease-out both; }
+  [data-open="3"].play :is(main, .bar) { animation: appear .8s 1.9s ease-out both; }
+  @keyframes hold { from, to { visibility: visible; } }
+  @keyframes clear { to { opacity: 0; } }
   @keyframes appear { from { opacity: 0; } }
 }
 @media (max-height: 560px) { .first { position: static; } }
@@ -89,13 +98,6 @@ main, footer { position: relative; z-index: 1; background: var(--paper); }
   .contents a:last-child { display: none; }
   .contents a:nth-child(3)::before { display: none; } /* のれんの切れ目が、左端の線の代わりになる */
 }
-
-.glance { padding: 18px var(--gutter); }
-.glance dl { display: grid; gap: 2px; }
-.glance dl div { display: grid; grid-template-columns: 4.5em 1fr; align-items: baseline; }
-.glance dt { font-weight: 600; }
-.glance dd { font: 700 1.25rem/1.6 var(--mincho); }
-.glance small { display: inline-block; white-space: nowrap; margin-left: 12px; font: 400 .875rem var(--gothic); color: var(--ink-soft); }
 
 .about { padding-block: var(--space) calc(var(--space) * .5); display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: center; }
 .about img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
@@ -121,6 +123,11 @@ main, footer { position: relative; z-index: 1; background: var(--paper); }
 .shop dl { margin-block: 12px 24px; display: grid; gap: 10px; }
 .shop dl div { display: grid; grid-template-columns: 4.5em 1fr; }
 .shop dt { font-weight: 600; }
+.shop small { display: inline-block; margin-left: 12px; font-size: .875rem; color: var(--ink-soft); white-space: nowrap; }
+.shop .hours { margin-bottom: 32px; gap: 4px; }
+.hours div { align-items: baseline; }
+.hours dd { font: 700 1.125rem/1.7 var(--mincho); }
+.hours small { font-family: var(--gothic); font-weight: 400; }
 .address { margin-top: 8px; }
 .phone { display: inline-block; margin-block: 4px 12px; color: var(--red); font: 700 clamp(2.125rem, 10.5vw, 2.75rem)/1.3 var(--mincho); letter-spacing: .02em; text-decoration-thickness: 2px; }
 .terms { font-size: .9375rem; }
@@ -148,11 +155,8 @@ footer a { display: grid; align-items: center; min-height: 44px; }
 @media (min-width: 760px) {
   :root { --gutter: 40px; --space: 120px; }
   h2 { font-size: 2.25rem; }
-  .entrance { --noren: clamp(190px, 17vw, 250px); height: clamp(440px, 74svh, 680px); }
+  .entrance { --noren: clamp(190px, 17vw, 250px); height: clamp(480px, 88svh, 880px); }
   .entrance h1 { --logo: 124px; left: calc(var(--frame) + 8px); top: 32px; }
-  .glance { padding-block: 22px; display: flex; justify-content: center; }
-  .glance dl { grid-auto-flow: column; gap: clamp(24px, 6vw, 96px); }
-  .glance dl div { grid-template-columns: max-content 1fr; column-gap: 14px; }
   .contents { --size: 15px; --pitch: 51px; top: 32px; right: 32px; }
   .about { grid-template-columns: 1.5fr 1fr; gap: 80px; }
   .about img { aspect-ratio: 1; object-position: 50% 45%; }
@@ -179,7 +183,12 @@ footer a { display: grid; align-items: center; min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media (hover: hover) { .button:hover { background: #45403a; } .contents a:hover { background: var(--wash); } }
+@media (hover: hover) { .button:hover { background: #45403a; }
+  /* 目次: 線と線のあいだだけ、短いほうの線の長さまで色を敷く */
+  .contents a { background: linear-gradient(var(--tone, transparent), var(--tone, transparent)) 1px 0 / calc(100% - 1px) calc(var(--own) * (var(--size) * 1.12) + 14px) no-repeat; }
+  .contents a:first-child { background-size: calc(100% - 2px) calc(var(--own) * (var(--size) * 1.12) + 14px); }
+  .contents a:hover { --tone: #efede8; }
+ }
 
 /* PC は写真の左右に余白を置く。のれんと余白が同じ白なので、布の端が見えず背景に溶ける */
 @media (min-width: 760px) {

@@ -60,20 +60,12 @@
       <h1><img src="../images/logo-asamaru-ink.png" width="824" height="1034" alt="網元料理 あさまる"></h1>
       <!-- --line は左の線の長さ（文字数）。その線をはさむ左右の項目の、長いほうに合わせる -->
       <nav class="contents" aria-label="ページ内">
-        <a href="#menu" style="--line: 4">定番の品</a>
-        <a href="#shop" style="--line: 6">店舗情報</a>
-        <a href="#recruit" style="--line: 6">スタッフ募集</a>
-        <a href="#reserve" style="--line: 3">ご予約</a>
+        <a href="#menu" style="--line: 4; --own: 4">定番の品</a>
+        <a href="#shop" style="--line: 6; --own: 4">店舗情報</a>
+        <a href="#recruit" style="--line: 6; --own: 6">スタッフ募集</a>
+        <a href="#reserve" style="--line: 3; --own: 3">ご予約</a>
       </nav>
     </header>
-
-    <div class="glance">
-      <dl>
-        <div><dt>昼</dt><dd>11:30–15:00<small>L.O. 14:30</small></dd></div>
-        <div><dt>夜</dt><dd>17:00–22:00<small>L.O. 20:30</small></dd></div>
-        <div><dt>定休日</dt><dd>火曜<small>月曜夜は不定休</small></dd></div>
-      </dl>
-    </div>
   </div>
 
   <main id="main">
@@ -101,6 +93,12 @@
       <h2 id="shop-title">店舗情報</h2>
       <img src="../images/exterior-nobori.jpg" width="1108" height="1477" alt="幟の立つ店先と瓦屋根" loading="lazy">
       <div class="shop-access">
+        <h3>営業時間</h3>
+        <dl class="hours">
+          <div><dt>昼</dt><dd>11:30–15:00<small>L.O. 14:30</small></dd></div>
+          <div><dt>夜</dt><dd>17:00–22:00<small>L.O. 20:30</small></dd></div>
+          <div><dt>定休日</dt><dd>火曜<small>月曜夜は不定休</small></dd></div>
+        </dl>
         <h3>アクセス</h3>
         <p class="address">神奈川県茅ヶ崎市柳島海岸18-31</p>
         <dl>
@@ -155,10 +153,20 @@
     const frame = () => parseFloat(getComputedStyle($('.scene')).left) || 0;
     const first = Noren.hang($('.entrance'), { length: () => $('.noren').offsetHeight, frame, logo: $('.entrance h1 img'), texture: Noren.texture, tall: true });
     Noren.hang($('.enter'), { length: () => $('.enter-noren').getBoundingClientRect().height, frame, texture: Noren.texture });
-    const open = () => { root.classList.remove('play'); void root.offsetWidth; root.classList.add('play'); first?.play(Noren.openings[root.dataset.open]); };
+    const mark1 = $('.veil img'), rest = $('.entrance h1 img');
+    let slide;
+    const open = () => {
+      root.classList.remove('play'); void root.offsetWidth; root.classList.add('play');
+      slide?.cancel();
+      first?.play(Noren.openings[root.dataset.open]);
+      if (!first || root.dataset.open !== '1') return;
+      /* 真ん中のロゴを、のれんのロゴとぴったり重なる位置まで動かす */
+      const a = mark1.getBoundingClientRect(), b = rest.getBoundingClientRect();
+      slide = mark1.animate([{ transform: 'none' }, { transform: `translate(${b.x - a.x}px, ${b.y - a.y}px) scale(${b.width / a.width})` }], { delay: 1300, duration: 850, easing: 'cubic-bezier(.7, 0, .12, 1)', fill: 'both' });
+    };
 
     /* 見比べ用（決まったら、ここから下と .try を消して open() だけ残す） */
-    const [, o, ph] = location.hash.match(/^#([12])-(front|sashimi|neta)$/) || [, '1', 'front'];
+    const [, o, ph] = location.hash.match(/^#([123])-(front|sashimi|neta)$/) || [, '1', 'front'];
     root.dataset.open = o; root.dataset.photo = ph;
     const mark = () => document.querySelectorAll('.try [data-k]').forEach(b => b.setAttribute('aria-pressed', root.dataset[b.dataset.k] === b.dataset.v));
     addEventListener('DOMContentLoaded', () => { mark(); document.querySelectorAll('.try button').forEach(b => b.onclick = () => {
@@ -168,7 +176,7 @@
     open();
   </script>
   <div class="try">
-    <button data-k="open" data-v="1">動き1</button><button data-k="open" data-v="2">動き2</button><button>もう一度</button>
+    <button data-k="open" data-v="1">動き1</button><button data-k="open" data-v="2">動き2</button><button data-k="open" data-v="3">動き3</button><button>もう一度</button>
     <button data-k="photo" data-v="front">お店</button><button data-k="photo" data-v="sashimi">刺盛り</button><button data-k="photo" data-v="neta">ネタケース</button>
   </div>
 </body>
