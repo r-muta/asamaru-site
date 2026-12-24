@@ -42,7 +42,7 @@ section[id] { scroll-margin-top: 24px; }
 .cloth i:nth-child(even) { margin-bottom: 7px; }
 .cloth i:nth-child(3) { margin-bottom: -3px; }
 .noren h1 { position: absolute; z-index: 1; inset: 46px 0 26px; display: grid; place-items: center; }
-.noren h1 img { width: auto; height: 100%; min-height: 0; max-width: 78%; object-fit: contain; transform: translateX(-34px); } /* のれんの切れ目が、縦書きの小さい字に重ならない位置 */
+.noren h1 img { width: auto; height: 100%; min-height: 0; max-width: 78%; object-fit: contain; }
 
 /* 営業時間: 写真のすぐ下で全部わかる */
 .glance { padding-block: 24px; border-bottom: 1px solid var(--line); }
@@ -50,7 +50,7 @@ section[id] { scroll-margin-top: 24px; }
 .glance dl div { display: grid; grid-template-columns: 4.5em 1fr; align-items: baseline; }
 .glance dt { font-weight: 600; }
 .glance dd { font: 700 1.25rem/1.6 var(--mincho); }
-.glance small { margin-left: 12px; font: 400 .875rem var(--gothic); color: var(--ink-soft); }
+.glance small { display: inline-block; white-space: nowrap; margin-left: 12px; font: 400 .875rem var(--gothic); color: var(--ink-soft); }
 
 .about { padding-block: var(--space); display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: center; }
 .about img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
@@ -102,6 +102,7 @@ footer a { display: grid; align-items: center; min-height: 44px; }
   /* 写真は幅1072pxしかないので、のれんの幅に収めて引き伸ばさない */
   .entrance-photo { inset-inline: max(6vw, calc(50% - 536px)); width: min(88vw, 1072px); height: 68%; object-position: 50% 78%; }
   .noren { inset-inline: max(6vw, calc(50% - 536px)); height: 54%; }
+  .noren h1 img { max-width: 31%; } /* 3枚のうち、真ん中の1枚に収める */
   .rod { inset-inline: -28px; border-radius: 5px; }
   .glance { padding-block: 30px; }
   .glance dl { grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
@@ -131,8 +132,6 @@ footer a { display: grid; align-items: center; min-height: 44px; }
   .cloth i { animation: sway 1.8s cubic-bezier(.3, .7, .3, 1) both; }
   .cloth i:nth-child(2) { animation-delay: .06s; }
   .cloth i:nth-child(3) { animation-delay: .12s; }
-  .cloth i:nth-child(4) { animation-delay: .18s; }
-  .cloth i:nth-child(5) { animation-delay: .24s; }
   @keyframes sway { 0% { transform: skewX(2.4deg); } 45% { transform: skewX(-1.2deg); } 75% { transform: skewX(.5deg); } 100% { transform: none; } }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
