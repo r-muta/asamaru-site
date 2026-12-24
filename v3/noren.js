@@ -15,6 +15,8 @@
   const VERT = 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }';
   const FRAG = `precision highp float;
     uniform vec2 R; uniform float D, L, T, A, O, F, W; uniform sampler2D logo;
+    /* 手で裁った布のいびつさ: 裾の波・切れ目の曲がり */
+    float rough(float v, float seed){ return sin(v * .023 + seed * 2.1) + .6 * sin(v * .057 + seed * 5.3) + .3 * sin(v * .131 + seed); }
     float edge(float d){ return clamp(d * D + .5, 0., 1.); }
     void main(){
       vec2 p = vec2(gl_FragCoord.x, R.y * D - gl_FragCoord.y) / D;
@@ -26,10 +28,17 @@
         float sway = A * pow(s, 1.4) * (sin(T * 1.7 - s * 2.4 + ph * .6) + .4 * sin(T * 3.1 - s * 5. + ph));
         float x = p.x - sway - side * inner * O * pow(s, 1.5);
         float flap = F * (.5 + .5 * sin(T * 8. + ph));
-        float len = L * (1. - .09 * flap) + 1.6 * sin(x / c * 6.28 + T * 1.4 + ph);
+        float len = L * (1. - .09 * flap) + 1.2 * sin(x / c * 6.28 + T * 1.4 + ph)
+          + 2. * rough(x, i + 1.) + (mod(i, 2.) < .5 ? 3. : -3.) * (x / c - i - .5) - 2.5 * mod(i * 1.7, 2.);
         float y = p.y * L / len;
-        float gap = 2.6 * max(0., (s - .1) / .9);
-        float x0 = k == 0 ? -1e4 : i * c + gap, x1 = k == 3 ? 1e4 : (i + 1.) * c - gap;
+        /* 切れ目は1本ずつ、始まりの高さも開き方も違う */
+        vec3 from = vec3(.12, .06, .17), wide = vec3(5., 3.4, 4.2);
+        float gl = k == 1 ? 0. : k == 2 ? 1. : 2., gr = k == 0 ? 0. : k == 1 ? 1. : 2.;
+        float fl = gl < .5 ? from.x : gl < 1.5 ? from.y : from.z, wl = gl < .5 ? wide.x : gl < 1.5 ? wide.y : wide.z;
+        float fr = gr < .5 ? from.x : gr < 1.5 ? from.y : from.z, wr = gr < .5 ? wide.x : gr < 1.5 ? wide.y : wide.z;
+        float sl = max(0., (s - fl) / (1. - fl)), sr = max(0., (s - fr) / (1. - fr));
+        float gapL = sl * (wl * .45 + .8 * rough(p.y * 1.6, gl + 3.)), gapR = sr * (wr * .7 + .8 * rough(p.y * 1.6, gr + 7.));
+        float x0 = k == 0 ? -1e4 : i * c + gapL, x1 = k == 3 ? 1e4 : (i + 1.) * c - gapR;
         float a = edge(x - x0) * edge(x1 - x) * edge(len - p.y);
         if (a <= 0.) continue;
         float fold = .5 + .5 * sin(x / c * 8. + ph * 2.3 + T * .8 + s * 1.6);
