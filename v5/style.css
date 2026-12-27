@@ -31,8 +31,10 @@ section[id] { scroll-margin-top: 24px; }
 
 .button { display: inline-grid; place-items: center; min-height: 52px; padding: 0 28px; background: var(--ink); color: #fff; border-radius: var(--radius); font-weight: 600; text-decoration: none; }
 
+.button.line { background: none; color: var(--ink); border: 1px solid var(--ink); }
+
 /* 見出しは縦書きでそろえる */
-.menu h2, .shop h2, .recruit h2 { writing-mode: vertical-rl; letter-spacing: .14em; line-height: 1.2; }
+.menu h2, .shop h2, .recruit h2, .sushi h2 { writing-mode: vertical-rl; letter-spacing: .14em; line-height: 1.2; }
 
 /* のれんは2か所だけ: 入口と、ここ（店舗情報の下。くぐるとスタッフ募集）。
    写真を画面に固定し、この枠の中だけに見せる。のれんは普通に流れるので、くぐって入ったように見える */
@@ -114,6 +116,8 @@ main, footer { position: relative; z-index: 1; background: var(--paper); }
 .menu li img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .menu h3 { margin-top: 10px; font: 700 1.125rem/1.6 var(--mincho); }
 .menu .note { margin-top: 24px; }
+.season { font-size: .875rem; line-height: 1.6; }
+.menu-links { margin-top: 24px; display: grid; gap: 12px; }
 
 .shop { padding-block: calc(var(--space) * .4) calc(var(--space) * .5); display: grid; grid-template-columns: 1fr auto; gap: 40px 28px; }
 .shop h2 { grid-column: 2; grid-row: 1; }
@@ -130,6 +134,7 @@ main, footer { position: relative; z-index: 1; background: var(--paper); }
 .hours small { font-family: var(--gothic); font-weight: 400; }
 .address { margin-top: 8px; }
 .phone { display: inline-block; margin-block: 4px 12px; color: var(--red); font: 700 clamp(2.125rem, 10.5vw, 2.75rem)/1.3 var(--mincho); letter-spacing: .02em; text-decoration-thickness: 2px; }
+.phone-note { margin-bottom: 16px; }
 .terms { font-size: .9375rem; }
 .terms li { position: relative; padding-left: 1.1em; }
 .terms li + li { margin-top: 4px; }
@@ -143,6 +148,15 @@ main, footer { position: relative; z-index: 1; background: var(--paper); }
 .jobs small { margin-left: 10px; font: 400 .875rem var(--gothic); color: var(--ink-soft); }
 .recruit .note { margin-top: 40px; }
 .recruit .note a { white-space: nowrap; }
+
+/* 姉妹店の紹介: 写真は置かず、場所と電話だけ */
+.sushi { padding-block: calc(var(--space) * .7) var(--space); display: grid; grid-template-columns: 1fr auto; gap: 28px; border-top: 1px solid var(--line); }
+.sushi h2 { grid-column: 2; grid-row: 1; }
+.sushi-lead { font: 700 1.25rem/1.7 var(--mincho); }
+.sushi dl { margin-block: 16px 24px; display: grid; gap: 10px; }
+.sushi dl div { display: grid; grid-template-columns: 3.5em 1fr; }
+.sushi dt { font-weight: 600; }
+.sushi dd a { display: inline-block; padding-block: 8px; margin-block: -8px; }
 
 footer .wrap { padding-block: 32px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); }
 .footer-name { font: 700 1rem var(--mincho); }
@@ -167,6 +181,7 @@ footer a { display: grid; align-items: center; min-height: 44px; }
   .menu ul { grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
   .menu li:nth-child(2) { grid-column: auto; order: 0; margin-right: 0; }
   .menu h3 { font-size: 1.25rem; }
+  .menu-links { display: flex; }
   .shop { grid-template-columns: 1fr 1fr auto; gap: 56px 80px; }
   .shop h2 { grid-column: 3; grid-row: 1 / span 2; }
   .shop > img { grid-column: 1 / 3; aspect-ratio: 16 / 9; object-position: 50% 52%; }
@@ -183,7 +198,7 @@ footer a { display: grid; align-items: center; min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media (hover: hover) { .button:hover { background: #45403a; }
+@media (hover: hover) { .button:hover { background: #45403a; } .button.line:hover { background: var(--wash); }
   /* 目次: 線と線のあいだだけ、短いほうの線の長さまで色を敷く */
   .contents a { background: linear-gradient(var(--tone, transparent), var(--tone, transparent)) 1px 0 / calc(100% - 1px) calc(var(--own) * (var(--size) * 1.12) + 14px) no-repeat; }
   .contents a:first-child { background-size: calc(100% - 2px) calc(var(--own) * (var(--size) * 1.12) + 14px); }
