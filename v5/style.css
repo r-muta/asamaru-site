@@ -14,7 +14,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; padding-bottom: calc(60px + env(safe-area-inset-bottom)); background: var(--paper); color: var(--ink); font: 1rem/1.8 var(--gothic); }
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 li, dd, p { text-wrap: pretty; word-break: auto-phrase; }
@@ -26,12 +26,16 @@ h2 { font: 700 1.75rem/1.5 var(--mincho); letter-spacing: .06em; }
 section[id] { scroll-margin-top: 24px; }
 .wrap { width: min(100% - var(--gutter) * 2, 1120px); margin-inline: auto; }
 .note { font-size: .875rem; color: var(--ink-soft); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: -999px; z-index: 9; background: var(--paper); padding: 12px 20px; }
 .skip:focus { left: 8px; top: 8px; }
 
-.button { display: inline-grid; place-items: center; min-height: 52px; padding: 0 28px; background: var(--ink); color: #fff; border-radius: var(--radius); font-weight: 600; text-decoration: none; }
-
-.button.line { background: none; color: var(--ink); border: 1px solid var(--ink); }
+/* ボタン: 文字は左、しるしは右。矢印＝このサイトの中、枠から出る矢印＝別のサイト */
+.icon { flex: none; width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.button { position: relative; display: inline-flex; justify-content: space-between; align-items: center; gap: 16px; min-width: 260px; white-space: nowrap; min-height: 60px; padding: 0 24px; background: var(--ink); color: #fff; font: 700 1.0625rem/1.4 var(--mincho); letter-spacing: .04em; text-decoration: none; }
+.button.line { background: linear-gradient(var(--ink), var(--ink)) top / 100% 0 no-repeat; color: var(--ink); border: 1px solid var(--ink); }
+.button .icon { transition: translate .25s ease-out; }
+.button:active .icon { translate: 3px 0; }
 
 /* 見出しは縦書きでそろえる */
 .menu h2, .shop h2, .recruit h2, .sushi h2 { writing-mode: vertical-rl; letter-spacing: .14em; line-height: 1.2; }
@@ -92,7 +96,7 @@ main, footer { position: relative; z-index: 1; background: var(--paper); }
 
 /* 目次: お品書きのように縦書き。線は隣り合う長いほうの文字に合わせて伸びる */
 .contents { --size: 14px; --track: .12em; --pitch: 36px; position: absolute; z-index: 1; top: 18px; right: 12px; display: flex; flex-direction: row-reverse; align-items: flex-start; font: 600 var(--size)/1 var(--mincho); }
-.contents a { position: relative; display: grid; place-content: center start; width: var(--pitch); min-height: 100px; padding-top: 6px; writing-mode: vertical-rl; letter-spacing: var(--track); text-decoration: none; }
+.contents a { position: relative; display: grid; place-content: center start; width: var(--pitch); min-height: max(100px, calc(var(--own) * (var(--size) * 1.12) + 14px)); padding-top: 6px; writing-mode: vertical-rl; letter-spacing: var(--track); text-decoration: none; }
 .contents a::before, .contents a:first-child::after { content: ""; position: absolute; top: 0; left: 0; width: 1px; height: calc(var(--line) * (var(--size) * 1.12) + 14px); background: var(--ink-soft); }
 .contents a:first-child::after { --line: 4; left: auto; right: 0; }
 /* スマホ: 切れ目に重ならない範囲だけ載せる（残りは下の固定バー） */
@@ -103,10 +107,10 @@ main, footer { position: relative; z-index: 1; background: var(--paper); }
 
 .about { padding-block: var(--space) calc(var(--space) * .5); display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: center; }
 .about img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-.about-copy { display: flex; flex-direction: row-reverse; justify-content: center; gap: 16px; }
-.about-copy h2, .about-copy p { writing-mode: vertical-rl; }
+.about-copy { display: grid; place-items: center; }
+.about-copy h2 { writing-mode: vertical-rl; }
 .about-copy h2 { font-size: clamp(1.375rem, 6vw, 1.625rem); line-height: 1.75; letter-spacing: .1em; }
-.about-copy p { align-self: end; font: 500 .9375rem var(--mincho); letter-spacing: .1em; }
+.about-text { grid-column: 1 / -1; font: 500 1rem/2 var(--mincho); letter-spacing: .04em; }
 
 .menu { padding-block: var(--space); }
 .menu .wrap { position: relative; }
@@ -115,9 +119,8 @@ main, footer { position: relative; z-index: 1; background: var(--paper); }
 .menu li:nth-child(2) { grid-column: 1 / -1; order: -1; margin-right: 60px; }
 .menu li img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .menu h3 { margin-top: 10px; font: 700 1.125rem/1.6 var(--mincho); }
-.menu .note { margin-top: 24px; }
-.season { font-size: .875rem; line-height: 1.6; }
-.menu-links { margin-top: 24px; display: grid; gap: 12px; }
+.season { margin-top: 2px; font-size: .75rem; line-height: 1.7; color: var(--ink-soft); }
+.menu-links { margin-top: 40px; display: grid; gap: 12px; }
 
 .shop { padding-block: calc(var(--space) * .4) calc(var(--space) * .5); display: grid; grid-template-columns: 1fr auto; gap: 40px 28px; }
 .shop h2 { grid-column: 2; grid-row: 1; }
@@ -160,9 +163,9 @@ main, footer { position: relative; z-index: 1; background: var(--paper); }
 
 footer .wrap { padding-block: 32px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); }
 .footer-name { font: 700 1rem var(--mincho); }
-footer a { display: grid; align-items: center; min-height: 44px; }
+footer a { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 
-.bar { position: fixed; z-index: 5; inset: auto 0 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr; background: var(--paper); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.bar { position: fixed; z-index: 5; inset: auto 0 0; display: grid; grid-template-columns: 1.4fr 1fr; background: var(--paper); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .bar a { display: grid; place-items: center; min-height: 60px; font-weight: 600; text-decoration: none; }
 .bar .bar-phone { background: var(--red); color: #fff; }
 
@@ -172,16 +175,17 @@ footer a { display: grid; align-items: center; min-height: 44px; }
   .entrance { --noren: clamp(190px, 17vw, 250px); height: clamp(480px, 88svh, 880px); }
   .entrance h1 { --logo: 124px; left: calc(var(--frame) + 8px); top: 32px; }
   .contents { --size: 15px; --pitch: 51px; top: 32px; right: 32px; }
-  .about { grid-template-columns: 1.5fr 1fr; gap: 80px; }
+  /* 見出し → 紹介文 → 写真 の順に、右から縦に読む */
+  .about { grid-template-columns: 1.25fr auto auto; gap: clamp(32px, 4.6vw, 64px); }
   .about img { aspect-ratio: 1; object-position: 50% 45%; }
-  .about-copy { gap: 40px; }
   .about-copy h2 { font-size: clamp(2.125rem, 3.4vw, 2.75rem); }
-  .about-copy p { font-size: 1.125rem; }
+  .about-copy { order: 3; align-self: start; }
+  .about-text { grid-column: auto; align-self: start; writing-mode: vertical-rl; height: 21em; font-size: 1.0625rem; line-height: 2.2; letter-spacing: .1em; }
   .menu .wrap { padding-right: 120px; }
   .menu ul { grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
   .menu li:nth-child(2) { grid-column: auto; order: 0; margin-right: 0; }
   .menu h3 { font-size: 1.25rem; }
-  .menu-links { display: flex; }
+  .menu-links { margin-top: 56px; display: flex; justify-content: center; gap: 16px; }
   .shop { grid-template-columns: 1fr 1fr auto; gap: 56px 80px; }
   .shop h2 { grid-column: 3; grid-row: 1 / span 2; }
   .shop > img { grid-column: 1 / 3; aspect-ratio: 16 / 9; object-position: 50% 52%; }
@@ -197,8 +201,13 @@ footer a { display: grid; align-items: center; min-height: 44px; }
   .bar { display: none; } /* PC は最初の画面の帯にリンクがある */
 }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media (hover: hover) { .button:hover { background: #45403a; } .button.line:hover { background: var(--wash); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .button .icon { transition: none !important; } }
+@media (hover: hover) and (pointer: fine) {
+  /* 線のボタンは、上から布が下りるように墨で染まる */
+  .button { transition: background-color .25s ease-out, background-size .35s cubic-bezier(.7, 0, .12, 1), color .25s ease-out; }
+  .button:hover { background-color: #45403a; }
+  .button.line:hover { background-color: transparent; background-size: 100% 100%; color: #fff; }
+  .button:hover .icon { translate: 4px 0; }
   /* 目次: 線と線のあいだだけ、短いほうの線の長さまで色を敷く */
   .contents a { background: linear-gradient(var(--tone, transparent), var(--tone, transparent)) 1px 0 / calc(100% - 1px) calc(var(--own) * (var(--size) * 1.12) + 14px) no-repeat; }
   .contents a:first-child { background-size: calc(100% - 2px) calc(var(--own) * (var(--size) * 1.12) + 14px); }
