@@ -49,8 +49,9 @@
 
   <div class="first">
     <header class="entrance" id="top">
+      <!-- 写真だけを画面に固定する。のれん・ロゴ・目次は、ページと一緒に上がる -->
       <div class="scene">
-        <img src="../images/front-roof.jpg" width="1127" height="755" alt="瓦屋根のあさまるの店構え">
+        <img src="../images/front-roof-clear.jpg" width="1127" height="755" alt="瓦屋根のあさまるの店構え">
       </div>
       <div class="noren">
         <svg class="cloth" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true"><use href="#n3"/></svg>
@@ -67,54 +68,31 @@
   </div>
 
   <main id="main">
-    <!-- お知らせ: お店が今のサイト（WordPress）に書いたものを読む。読めないときは下の3件がそのまま出る -->
-    <section class="news wrap" id="news" aria-labelledby="news-title">
-      <h2 id="news-title">お知らせ</h2>
-      <ul>
-        <li><a href="https://shirasu.biz/2026/11/02/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e5%96%b6%e6%a5%ad%e3%81%ab%e3%81%a4%e3%81%8d%e3%81%be%e3%81%97%e3%81%a6/"><time datetime="2026-11-02">2026年11月2日</time><span>年末年始の営業につきまして</span></a></li>
-        <li><a href="https://shirasu.biz/2026/10/20/11%e6%9c%88%e3%81%ae%e3%81%8a%e4%bc%91%e3%81%bf/"><time datetime="2026-10-20">2026年10月20日</time><span>11月のお休み</span></a></li>
-        <li><a href="https://shirasu.biz/2026/08/20/%e4%be%a1%e6%a0%bc%e6%94%b9%e5%ae%9a%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/"><time datetime="2026-08-20">2026年8月20日</time><span>価格改定のお知らせ</span></a></li>
-      </ul>
-    </section>
-
     <section class="boat wrap" id="boat" aria-labelledby="boat-title">
       <h2 id="boat-title">しらすを獲る、<br>網元の店</h2>
       <img class="boat-main" src="../images/shirasu-trays.jpg" width="1050" height="1400" alt="木枠のトレーに広げた生しらす" loading="lazy">
       <div class="boat-copy">
-        <p>あさまるは、茅ヶ崎でしらす漁を営む網元の料理店です。自分たちの船「あさ丸」で水揚げした生しらすと、その日に入った魚をお出ししています。<span class="kari">仮</span></p>
+        <div>
+          <p class="boat-text"><!-- 要確認 -->あさまるは、茅ヶ崎でしらす漁を営む網元の料理店です。自分たちの船「あさ丸」で水揚げした生しらすと、その日に入った魚をお出ししています。</p>
+          <p class="season">生しらすのご提供は3月11日〜12月31日です（1月1日〜3月10日は禁漁期間）。内容は入荷状況により異なります。</p>
+        </div>
         <figure>
           <img src="../images/recruit-tairyobata.jpg" width="1073" height="880" alt="鯛と富士山を染めた「茅ヶ崎 あさ丸 大漁」の大漁旗" loading="lazy">
           <figcaption>店内に掛かる大漁旗。船の名前が入っています。</figcaption>
         </figure>
-      </div>
-      <div class="koyomi">
-        <h3>生しらすの時期</h3>
-        <div class="koyomi-bar"><span class="off">禁漁</span><span class="on">3月11日〜12月31日</span><span class="today" hidden>今日</span></div>
-        <ol aria-hidden="true"><li>1<span>月</span></li><li>2<span>月</span></li><li>3<span>月</span></li><li>4<span>月</span></li><li>5<span>月</span></li><li>6<span>月</span></li><li>7<span>月</span></li><li>8<span>月</span></li><li>9<span>月</span></li><li>10<span>月</span></li><li>11<span>月</span></li><li>12<span>月</span></li></ol>
-        <p><b id="season-now"></b>入荷は、その日の漁と天候により変わります。</p>
       </div>
     </section>
 
     <section class="menu" id="menu" aria-labelledby="menu-title">
       <div class="wrap">
         <h2 id="menu-title">板前が仕込む、<br>地魚と季節の料理</h2>
-        <h3>しらす</h3>
         <ul class="dishes">
-          <li class="big"><img src="../images/menu-shirasu.jpg" width="1170" height="1155" alt="" loading="lazy"><p>生しらす</p></li>
-          <li class="wide"><img src="../images/dish-shirasudon.jpg" width="959" height="950" alt="" loading="lazy"><p>しらす丼<span class="kari">仮</span></p></li>
-          <li class=""><img src="../images/dish-kakiage.jpg" width="1400" height="1050" alt="" loading="lazy"><p>かき揚げ<span class="kari">仮</span></p></li>
-          <li class=""><img src="../images/dish-potato.jpg" width="1400" height="1050" alt="" loading="lazy"><p>しらすポテト<span class="kari">仮</span></p></li>
-        </ul>
-        <h3>魚</h3>
-        <ul class="dishes even">
-          <li class="wide"><img src="../images/dish-sashimi.jpg" width="1072" height="939" alt="" loading="lazy"><p>本日のオススメ5点刺盛り</p></li>
-          <li class=""><img src="../images/shime-saba.jpg" width="1033" height="1041" alt="" loading="lazy"><p>〆鯖<span class="kari">仮</span></p></li>
-          <li class=""><img src="../images/menu-kinmedai.jpg" width="479" height="476" alt="" loading="lazy"><p>金目鯛の煮付け</p></li>
-        </ul>
-        <h3>丼と御膳</h3>
-        <ul class="dishes pair">
-          <li class="wide"><img src="../images/lunch-zen.jpg" width="1108" height="1385" alt="" loading="lazy"><p>お昼の御膳<span class="kari">仮</span></p></li>
-          <li class="wide"><img src="../images/dish-kaisendon.jpg" width="968" height="1400" alt="" loading="lazy"><p>海鮮丼<span class="kari">仮</span></p></li>
+          <li><img src="../images/menu-shirasu.jpg" width="1170" height="1155" alt="" loading="lazy"><h3>生しらす</h3></li>
+          <li><img src="../images/dish-sashimi.jpg" width="1072" height="939" alt="" loading="lazy"><h3>本日のオススメ<wbr>5点刺盛り</h3></li>
+          <li><img src="../images/menu-kinmedai.jpg" width="479" height="476" alt="" loading="lazy"><h3>金目鯛の煮付け</h3></li>
+          <li><!-- 要確認 --><img src="../images/dish-shirasudon.jpg" width="959" height="950" alt="" loading="lazy"><h3>しらす丼</h3></li>
+          <li><!-- 要確認 --><img src="../images/dish-potato.jpg" width="1400" height="1050" alt="" loading="lazy"><h3>しらすポテト</h3></li>
+          <li><!-- 要確認 --><img src="../images/lunch-zen.jpg" width="1108" height="1385" alt="" loading="lazy"><h3>お昼の御膳</h3></li>
         </ul>
         <!-- お品書きの PDF は仮。届いたら files/oshinagaki.pdf を同じ名前で差し替える -->
         <div class="menu-links">
@@ -158,7 +136,6 @@
           <li>お席のみのご予約です（コース料理のご用意はございません）</li>
           <li>2ヶ月前から受け付けています</li>
           <li>満席等でお断りする場合がございます</li>
-          <li>土日祝と連休は混み合うことがあります<span class="kari">仮</span></li>
         </ul>
         </div>
       </div>
@@ -180,24 +157,42 @@
       </div>
     </section>
 
-    <section class="sushi wrap" id="sushi" aria-labelledby="sushi-title">
-      <h2 id="sushi-title">すし処あさまる</h2>
-      <div>
-        <p class="sushi-lead">茅ヶ崎駅の近くに、<wbr>寿司のお店もあります。</p>
-        <dl>
-          <div><dt>場所</dt><dd>神奈川県茅ヶ崎市共恵1-3-8<br>茅ヶ崎駅南口から徒歩約3分</dd></div>
-          <div><dt>営業</dt><dd>15:30–23:30（L.O. 23:00）<span class="kari">仮</span><br>火曜と、月に2回の月曜が休み</dd></div>
-          <div><dt>電話</dt><dd><a href="tel:0467841788">0467-84-1788</a></dd></div>
-        </dl>
-        <a class="button line" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%99%E3%81%97%E5%87%A6%E3%81%82%E3%81%95%E3%81%BE%E3%82%8B%20%E8%8C%85%E3%83%B6%E5%B4%8E%E5%B8%82%E5%85%B1%E6%81%B51-3-8" target="_blank" rel="noopener">Googleマップで開く<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">（別のサイトが開きます）</span></a>
-        <a class="button line" href="https://shirasu.biz/wp-content/themes/asamaru_new/menu/susiten-pdf.pdf" target="_blank" rel="noopener">お品書きを見る（PDF）<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">（別のサイトが開きます）</span></a>
-      </div>
-    </section>
   </main>
 
   <footer><div class="wrap">
-    <p class="footer-name">網元料理 あさまる</p>
-    <a href="https://www.instagram.com/chigasaki_asamaru/" target="_blank" rel="noopener">Instagram<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">（別のサイトが開きます）</span></a>
+    <div class="foot-top">
+      <img src="../images/logo-asamaru-ink.png" width="824" height="1034" alt="網元料理 あさまる" loading="lazy">
+      <nav aria-label="フッター">
+        <a href="#boat">網元の店</a>
+        <a href="#menu">お料理</a>
+        <a href="#shop">店舗情報</a>
+        <a href="#reserve">ご予約</a>
+        <a href="#recruit">スタッフ募集</a>
+        <a href="https://www.instagram.com/chigasaki_asamaru/" target="_blank" rel="noopener">Instagram<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">（別のサイトが開きます）</span></a>
+      </nav>
+    </div>
+    <div class="foot-shops">
+      <section>
+        <h2>網元料理<b>あさまる</b></h2>
+        <p>〒253-0063<br>神奈川県茅ヶ崎市柳島海岸18-31</p>
+        <dl>
+          <div><dt>営業時間</dt><dd>11:30–15:00（L.O. 14:30）<br>17:00–22:00（L.O. 20:30）</dd></div>
+          <div><dt>定休日</dt><dd>火曜（月曜夜は不定休）</dd></div>
+          <div><dt>電話</dt><dd><a href="tel:0467883751">0467-88-3751</a></dd></div>
+        </dl>
+        <a class="foot-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B6%B2%E5%85%83%E6%96%99%E7%90%86%E3%81%82%E3%81%95%E3%81%BE%E3%82%8B%20%E8%8C%85%E3%83%B6%E5%B4%8E%E5%B8%82%E6%9F%B3%E5%B3%B6%E6%B5%B7%E5%B2%B818-31" target="_blank" rel="noopener">Googleマップ<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">（別のサイトが開きます）</span></a>
+      </section>
+      <section>
+        <h2>すし処<b>あさまる</b></h2>
+        <p>〒253-0056<br>神奈川県茅ヶ崎市共恵1-3-8</p>
+        <dl><!-- 要確認 -->
+          <div><dt>営業時間</dt><dd>15:30–23:30（L.O. 23:00）</dd></div>
+          <div><dt>定休日</dt><dd>火曜（月に2回、月曜も休み）</dd></div>
+          <div><dt>電話</dt><dd><a href="tel:0467841788">0467-84-1788</a></dd></div>
+        </dl>
+        <a class="foot-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%99%E3%81%97%E5%87%A6%E3%81%82%E3%81%95%E3%81%BE%E3%82%8B%20%E8%8C%85%E3%83%B6%E5%B4%8E%E5%B8%82%E5%85%B1%E6%81%B51-3-8" target="_blank" rel="noopener">Googleマップ<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg><span class="sr">（別のサイトが開きます）</span></a>
+      </section>
+    </div>
   </div></footer>
 
   <nav class="bar" aria-label="電話とページ内">
@@ -209,7 +204,7 @@
   <script>
     const root = document.documentElement, $ = q => document.querySelector(q);
     const frame = () => parseFloat(getComputedStyle($('.scene')).left) || 0;
-    const first = Noren.hang($('.entrance'), { length: () => $('.noren').offsetHeight, frame, logo: $('.entrance h1 img'), texture: Noren.texture, tall: true });
+    const first = Noren.hang($('.entrance'), { length: () => $('.noren').offsetHeight, frame, logo: $('.entrance h1 img'), texture: Noren.texture });
     Noren.hang($('.enter'), { length: () => $('.enter-noren').getBoundingClientRect().height, frame, texture: Noren.texture });
     const mark1 = $('.veil img'), rest = $('.entrance h1 img');
     let slide;
@@ -224,29 +219,9 @@
     };
 
     open();
-
-    /* 生しらすの時期: 今日の位置と、いま出せる時期かどうか */
-    {
-      const now = new Date(), y = now.getFullYear(), day = (now - new Date(y, 0, 1)) / (new Date(y + 1, 0, 1) - new Date(y, 0, 1));
-      const mark = $('.today'); mark.style.left = `${day * 100}%`; mark.hidden = false;
-      const on = now >= new Date(y, 2, 11);
-      $('#season-now').textContent = on ? 'いまは、生しらすをお出しできる時期です。' : 'いまは禁漁の時期です。3月11日からお出しします。';
-    }
-
-    /* お知らせ: 新しい3件に入れ替える */
-    fetch('https://shirasu.biz/wp-json/wp/v2/posts?per_page=3&_fields=date,title,link').then(r => r.ok ? r.json() : Promise.reject()).then(posts => {
-      const rows = posts.filter(p => p.link.startsWith('https://shirasu.biz/')).map(p => {
-        const li = document.createElement('li'), a = document.createElement('a'), time = document.createElement('time'), name = document.createElement('span');
-        const [y, m, d] = p.date.slice(0, 10).split('-').map(Number);
-        a.href = p.link; time.dateTime = p.date.slice(0, 10); time.textContent = `${y}年${m}月${d}日`;
-        name.textContent = new DOMParser().parseFromString(p.title.rendered, 'text/html').body.textContent;
-        a.append(time, name); li.append(a); return li;
-      });
-      if (rows.length) $('.news ul').replaceChildren(...rows);
-    }).catch(() => {});
   </script>
   <!-- 確認用ここから -->
-  <div class="try"><button onclick="scrollTo({ top: 0, behavior: 'instant' }); open_()">動きをもう一度</button><button onclick="document.body.classList.toggle('no-kari')">「仮」を隠す／出す</button></div>
+  <div class="try"><button onclick="scrollTo({ top: 0, behavior: 'instant' }); open_()">動きをもう一度</button></div>
   <script>const open_ = () => open();</script>
   <!-- 確認用ここまで -->
 </body>

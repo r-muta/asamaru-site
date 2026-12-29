@@ -38,7 +38,7 @@ section[id] { scroll-margin-top: 24px; }
 .button:active .icon { translate: 3px 0; }
 
 /* 見出しは縦書きでそろえる */
-.boat h2, .menu h2, .shop h2, .recruit h2, .sushi h2 { writing-mode: vertical-rl; letter-spacing: .14em; line-height: 1.2; }
+.boat h2, .menu h2, .shop h2, .recruit h2 { writing-mode: vertical-rl; letter-spacing: .14em; line-height: 1.2; }
 
 /* のれんは2か所だけ: 入口と、ここ（店舗情報の下。くぐるとスタッフ募集）。
    写真を画面に固定し、この枠の中だけに見せる。のれんは普通に流れるので、くぐって入ったように見える */
@@ -50,12 +50,11 @@ main { overflow-x: clip; }
 .enter img { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; }
 .enter-noren { position: absolute; inset: -1px 0 auto; width: 100%; height: clamp(130px, 17vw, 240px); fill: var(--paper); }
 
-/* 入口。PC は画面の9割弱（次の中身が下に少しのぞく）。下の中身が、止まった入口の上に重なって上がってくる */
-.first { position: sticky; top: 0; z-index: 0; background: var(--paper); }
+/* 入口。画面いっぱい。写真だけを固定し、のれんはページと一緒に上がる（下の .enter と同じ仕組み） */
 main, footer { position: relative; z-index: 1; background: var(--paper); }
-.entrance { --noren: 178px; position: relative; height: clamp(420px, calc(100svh - 112px), 740px); overflow: hidden; background: var(--paper); }
-.scene { position: absolute; inset: 0; }
-.scene img { width: 100%; height: 100%; object-fit: cover; object-position: 34% 100%; scale: 1.42; transform-origin: 34% 100%; } /* スマホ: 電線をのれんの裏に隠す */
+.entrance { --noren: 178px; position: relative; height: 100svh; min-height: 420px; clip-path: inset(0); background: var(--paper); }
+.scene { position: fixed; inset: 0 0 auto; height: calc(max(100svh, 420px) - 60px - env(safe-area-inset-bottom)); overflow: hidden; } /* 下の固定バーのぶんは引く */
+.scene img { width: 100%; height: 100%; object-fit: cover; object-position: 31% 100%; }
 .noren { position: absolute; inset: 0 0 auto; height: var(--noren); }
 .cloth { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; }
 .entrance h1 { --logo: 84px; position: absolute; left: 20px; top: 26px; width: var(--logo); }
@@ -78,7 +77,6 @@ main, footer { position: relative; z-index: 1; background: var(--paper); }
   @keyframes clear { to { opacity: 0; } }
   @keyframes appear { from { opacity: 0; } }
 }
-@media (max-height: 560px) { .first { position: static; } }
 
 /* 目次: お品書きのように縦書き。線は隣り合う長いほうの文字に合わせて伸びる */
 .contents { --size: 14px; --track: .12em; --pitch: 36px; position: absolute; z-index: 1; top: 18px; right: 12px; display: flex; flex-direction: row-reverse; align-items: flex-start; font: 600 var(--size)/1 var(--mincho); }
@@ -91,52 +89,23 @@ main, footer { position: relative; z-index: 1; background: var(--paper); }
   .contents a:nth-child(3)::before { display: none; } /* のれんの切れ目が、左端の線の代わりになる */
 }
 
-/* お知らせ: 1行ずつ。線は区切りとしてだけ使う */
-.news { padding-block: 40px 0; }
-.news h2 { font-size: 1.25rem; }
-.news ul { margin-top: 8px; }
-.news li + li { border-top: 1px solid var(--line); }
-.news a { display: grid; gap: 0 24px; padding-block: 12px; text-decoration: none; }
-.news time { font-size: .875rem; color: var(--ink-soft); }
-
 /* 船と網元 */
 .boat { padding-block: var(--space); display: grid; grid-template-columns: 1fr auto; gap: 32px 20px; }
 .boat h2 { grid-column: 2; grid-row: 1; line-height: 1.6; }
 .boat-main { width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .boat-copy { grid-column: 1 / -1; display: grid; gap: 32px; }
-.boat-copy > p { font: 500 1.0625rem/2 var(--mincho); }
+.boat-text { font: 500 1.0625rem/2 var(--mincho); }
+.season { margin-top: 16px; font-size: .875rem; line-height: 1.75; }
 .boat figure { margin: 0; }
 .boat figcaption { margin-top: 8px; font-size: .875rem; color: var(--ink-soft); }
-/* 生しらすの時期: 1年を1本の帯で見せる（3月11日＝1年の18.9%） */
-.koyomi { grid-column: 1 / -1; margin-top: 16px; }
-.koyomi h3 { font: 700 1.25rem/1.6 var(--mincho); letter-spacing: .06em; }
-.koyomi-bar { position: relative; margin-top: 40px; display: grid; grid-template-columns: 18.9% 1fr; font: 700 1rem/1 var(--mincho); }
-.koyomi-bar span:not(.today) { display: grid; place-content: center; height: 56px; white-space: nowrap; }
-.koyomi-bar .off { background: var(--wash); }
-.koyomi-bar .on { background: var(--ink); color: #fff; }
-.today { position: absolute; bottom: calc(100% + 10px); translate: -50% 0; font-size: .875rem; white-space: nowrap; }
-.today::after { content: ""; position: absolute; left: 50%; top: calc(100% + 3px); translate: -50% 0; border: 5px solid transparent; border-top-color: var(--ink); border-bottom: 0; }
-.koyomi ol { margin: 12px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(12, 1fr); font: 500 .875rem/1 var(--mincho); text-align: center; }
-.koyomi ol span { display: none; }
-.koyomi p { margin-top: 20px; }
-.koyomi b { display: block; font: 700 1.0625rem/1.8 var(--mincho); }
-
-/* 料理: 主役を大きく、ほかは小さく */
+/* 料理: 写真は全部同じ大きさの正方形 */
 .menu { padding-block: calc(var(--space) * .5) var(--space); }
 .menu .wrap { position: relative; }
 .menu h2 { position: absolute; right: 0; top: 0; line-height: 1.6; }
-.menu h3 { margin-top: 48px; font: 700 1.25rem/1.6 var(--mincho); letter-spacing: .06em; }
-.menu h2 + h3 { margin-top: 0; }
-.dishes { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 12px; }
-.dishes li { display: grid; grid-template-rows: 1fr auto; }
-.dishes img { width: 100%; height: 100%; min-height: 0; aspect-ratio: 1; object-fit: cover; }
-.dishes p { margin-top: 8px; font: 500 1rem/1.6 var(--mincho); }
-.dishes .big, .dishes .wide { grid-column: 1 / -1; }
-.dishes .big { margin-right: 108px; }
-.dishes .big img { aspect-ratio: 3 / 4; }
-.dishes .wide img { aspect-ratio: 3 / 2; }
-.dishes.pair .wide { grid-column: auto; }
-.dishes.pair .wide img { aspect-ratio: 3 / 4; }
+.dishes { margin-right: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+.dishes img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.dishes h3 { margin-top: 8px; font: 700 1rem/1.6 var(--mincho); }
+@media (max-width: 759px) { .menu h2 br { display: none; } } /* スマホは見出しを縦1行にして、写真の横に置く */
 .menu-links { margin-top: 56px; display: grid; gap: 12px; }
 
 .shop { padding-block: calc(var(--space) * .4) calc(var(--space) * .5); display: grid; grid-template-columns: 1fr auto; gap: 40px 28px; }
@@ -169,19 +138,22 @@ main, footer { position: relative; z-index: 1; background: var(--paper); }
 .recruit .note { margin-top: 40px; }
 .recruit .note a { white-space: nowrap; }
 
-/* 姉妹店の紹介: 写真は置かず、場所と電話だけ */
-.sushi { padding-block: calc(var(--space) * .7) var(--space); display: grid; grid-template-columns: 1fr auto; gap: 28px; border-top: 1px solid var(--line); }
-.sushi h2 { grid-column: 2; grid-row: 1; }
-.sushi-lead { font: 700 1.25rem/1.7 var(--mincho); }
-.sushi dl { margin-block: 16px 24px; display: grid; gap: 10px; }
-.sushi dl div { display: grid; grid-template-columns: 3.5em 1fr; }
-.sushi dt { font-weight: 600; }
-.sushi .button { margin: 0 12px 12px 0; }
-.sushi dd a { display: inline-block; padding-block: 8px; margin-block: -8px; }
-
-footer .wrap { padding-block: 32px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); }
-.footer-name { font: 700 1rem var(--mincho); }
-footer a { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+/* フッター: ロゴと目次、その下に2店舗 */
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 56px; }
+.foot-top { display: grid; gap: 32px; }
+.foot-top img { width: 88px; }
+.foot-top nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; font: 500 1rem/1.6 var(--mincho); }
+.foot-top a, .foot-map { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
+.foot-shops { margin-top: 40px; display: grid; gap: 40px; }
+.foot-shops h2 { font-size: 1rem; }
+.foot-shops b { margin-left: 8px; font-size: 1.5rem; }
+.foot-shops p { margin-top: 8px; }
+.foot-shops dl { margin-top: 16px; display: grid; gap: 8px; }
+.foot-shops dl div { display: grid; grid-template-columns: 5em 1fr; }
+.foot-shops dt { font-weight: 600; }
+.foot-shops dd a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+.foot-map { margin-top: 8px; text-decoration: underline; }
 
 .bar { position: fixed; z-index: 5; inset: auto 0 0; display: grid; grid-template-columns: 1.4fr 1fr; background: var(--paper); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .bar a { display: grid; place-items: center; min-height: 60px; font-weight: 600; text-decoration: none; }
@@ -190,29 +162,16 @@ footer a { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 @media (min-width: 760px) {
   :root { --gutter: 40px; --space: 120px; }
   h2 { font-size: 2.25rem; }
-  .entrance { --noren: clamp(190px, 17vw, 250px); height: clamp(480px, 88svh, 880px); }
+  .entrance { --noren: clamp(190px, 17vw, 250px); }
   .entrance h1 { --logo: 124px; left: calc(var(--frame) + 8px); top: 32px; }
   .contents { --size: 15px; --pitch: 51px; top: 32px; right: 32px; }
-  .news { padding-block: 56px 0; display: grid; grid-template-columns: 200px 1fr; }
-  .news ul { margin-top: 0; }
-  .news a { grid-template-columns: 11em 1fr; align-items: baseline; }
   .boat { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 64px clamp(32px, 5vw, 72px); }
   .boat h2 { grid-column: 3; }
   .boat-main { aspect-ratio: auto; min-height: 560px; }
   .boat-copy { grid-column: 2; grid-row: 1; align-content: space-between; }
-  .koyomi { margin-top: 0; }
-  .koyomi ol span { display: inline; }
   .menu .wrap { padding-right: clamp(128px, 12.5vw, 160px); }
-  .menu h3 { margin-top: 72px; font-size: 1.5rem; }
-  .dishes { grid-template-columns: repeat(4, 1fr); gap: 24px 20px; }
-  .dishes .big { grid-column: span 2; grid-row: span 2; margin-right: 0; }
-  .dishes .big img { aspect-ratio: 1; }
-  .dishes .wide { grid-column: span 2; }
-  .dishes .wide img { aspect-ratio: 2 / 1; }
-  .dishes.even .wide img { aspect-ratio: auto; }
-  .dishes.even li:not(.wide) img { aspect-ratio: 4 / 5; }
-  .dishes.pair .wide { grid-column: span 2; }
-  .dishes.pair .wide img { aspect-ratio: 4 / 3; }
+  .dishes { margin-right: 0; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
+  .dishes h3 { margin-top: 12px; font-size: 1.125rem; }
   .menu-links { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
   .menu-links .button { flex: none; }
   /* 縦長の写真（幟を切らない）｜営業時間とアクセス｜見出し。予約はその下に1段 */
@@ -227,9 +186,12 @@ footer a { display: flex; align-items: center; gap: 8px; min-height: 44px; }
   .phone { font-size: clamp(2rem, 4.4vw, 3.5rem); white-space: nowrap; }
   .recruit { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
   .recruit > img { height: 100%; aspect-ratio: auto; padding-left: var(--frame); }
-  .scene img { scale: none; }
   .recruit-copy { padding: 96px 160px 96px 80px; }
   .recruit h2 { top: 96px; right: 60px; }
+  footer .wrap { padding-block: 80px; }
+  .foot-top { grid-template-columns: auto 1fr; align-items: center; gap: 64px; }
+  .foot-top nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 32px; }
+  .foot-shops { margin-top: 56px; grid-template-columns: 1fr 1fr; gap: 80px; }
   body { padding-bottom: 0; }
   .bar { display: none; } /* PC は最初の画面の帯にリンクがある */
 }
@@ -250,14 +212,12 @@ footer a { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 /* PC は写真の左右に余白を置く。のれんと余白が同じ白なので、布の端が見えず背景に溶ける */
 @media (min-width: 760px) {
   :root { --frame: clamp(24px, 2.6vw, 44px); }
-  .scene { inset: 0 var(--frame); }
+  .scene { inset-inline: var(--frame); height: max(100svh, 420px); }
   .enter img { inset-inline: var(--frame); width: calc(100% - var(--frame) * 2); }
   .contents { right: calc(var(--frame) + 8px); }
 }
 
 /* 確認用（まとめるときに site_build.py が消す） */
-.kari { display: inline-block; margin-left: 8px; padding: 0 6px; background: #ffe58a; color: var(--ink); font: 600 .75rem/1.6 var(--gothic); letter-spacing: 0; vertical-align: .1em; }
-.no-kari .kari { display: none; }
 .try { position: fixed; z-index: 9; right: 12px; bottom: calc(68px + env(safe-area-inset-bottom)); display: flex; background: var(--ink); }
 .try button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: #fff; font: 600 .75rem var(--gothic); cursor: pointer; }
 @media (min-width: 760px) { .try { bottom: 16px; } }
