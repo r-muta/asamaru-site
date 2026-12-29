@@ -24,3 +24,6 @@
 - 写真: `images/front-roof-clear.jpg`＝空から電線を消したもの（`../scripts/photo_clear_wires.py`）。元は `front-roof.jpg`
 - スマホの料理の見出しは縦1行にして写真の横へ
 
+## 確認用URL（12/29 夜）
+
+- https://asamaru-home-k4m8.vercel.app （親リポジトリの `scripts/site_publish.sh`）。iPhone 13 の設定で Safari エンジンと Chromium の両方で崩れなし。実機は未確認
