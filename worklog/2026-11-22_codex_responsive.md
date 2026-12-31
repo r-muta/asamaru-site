@@ -1,7 +1,7 @@
 ---
 agent: codex
 status: done
-scope: preview-baseline/
+scope: old/preview-baseline/
 started: 2026-11-22 09:40
 ended:
 ---

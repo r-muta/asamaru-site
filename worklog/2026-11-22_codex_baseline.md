@@ -1,7 +1,7 @@
 ---
 agent: codex
 status: done
-scope: preview-baseline/（共通仕様の適用比較案）
+scope: old/preview-baseline/（共通仕様の適用比較案）
 started: 2026-11-22 09:10
 ended: 2026-11-22 09:12
 ---

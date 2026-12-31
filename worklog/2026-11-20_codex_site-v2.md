@@ -1,7 +1,7 @@
 ---
 agent: codex
 status: working
-scope: v2/ の新しいLP案
+scope: old/v2/ の新しいLP案
 ---
 ## 完了条件
 - [ ] 確定した原稿と既存写真で1ページの比較案を作る
